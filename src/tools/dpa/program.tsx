@@ -65,33 +65,33 @@ export function Program({
       <div class="card-body" data-details="about">
         <div class="card-text">
           <AboutProgram program={program.program} houseListingPrice={houseListingPrice}/>
-        </div>
-      </div>
-      <ul class="list-group list-group-flush" data-details="limits">
-        <li class="list-group-item" data-limit="income">
-          <p class="mb-0">
-            Your household income must be below: <strong>{program.upperLimit}</strong>
-          </p>
-          <ul>
-            {program.limits.map((limit) => (limit.householdSize && 
-              <li>
-                For household size of <span class="border-bottom border-1 border-black fst-italic">{limit.householdSize}</span>, annual income limit is <span class="border-bottom border-1 border-black fst-italic">{formatCurrency(limit.upperLimit)}</span>.
-              </li> ||
-              <li>
-                Annual income limit is <span class="border-bottom border-1 border-black fst-italic">{formatCurrency(limit.upperLimit)}</span>.
+          <ul data-details="limits">
+            <li data-limit="income">
+              <p class="mb-0">
+                Your household income must be below: <strong>{program.upperLimit}</strong>
+              </p>
+              <ul>
+                {program.limits.map((limit) => (limit.householdSize && 
+                  <li>
+                    For household size of <span class="border-bottom border-1 border-black fst-italic">{limit.householdSize}</span>, annual income limit is <span class="border-bottom border-1 border-black fst-italic">{formatCurrency(limit.upperLimit)}</span>.
+                  </li> ||
+                  <li>
+                    Annual income limit is <span class="border-bottom border-1 border-black fst-italic">{formatCurrency(limit.upperLimit)}</span>.
+                  </li>
+                ))}
+              </ul>
+            </li>
+            {program.geoLimits.map((geoLimit) => (
+              <li data-limit="geo">
+                <p class="mb-0">
+                  Home must be in: <strong>{geoLimit}</strong>
+                </p>
               </li>
             ))}
           </ul>
-        </li>
-        {program.geoLimits.map((geoLimit) => (
-          <li class="list-group-item" data-limit="geo">
-            <p class="mb-0">
-              Home must be in: <strong>{geoLimit}</strong>
-            </p>
-          </li>
-        ))}
-      </ul>
-      <div class="card-footer" data-details="summary">
+        </div>
+      </div>
+      <div class="card-footer bg-subtle-success border-success" data-details="summary">
         {program.availableDPA > 0 && <div>
           <p>
             With this program, you could qualify for up to <span class="border-bottom border-1 border-black fst-italic">{formatCurrency(program.availableDPA)}</span> in Down Payment Assistance.

@@ -196,10 +196,14 @@ export const DPATool: Component<DPAToolProps> = ({
   return (<>
     <p>
       <strong>
-        Down payment assistance programs in Texas help first time homebuyers with the initial home buying expenses.  Use this screener below to see if you qualify for one or more of these financial assistance programs.
+        Down payment assistance programs in Texas help first time homebuyers with the initial home buying expenses due at closing.  Use the screener below to see if you qualify for one or more of these financial assistance programs.
       </strong>
     </p>
-    <p>This is not an application for assistance and only asks for basic information.  Each down payment assistance program will have more detailed applications.</p>
+    <p>
+      <i>
+        This is not an application for assistance and only asks for basic information.  Each program will require its own application and the eligibility criteria may change.
+      </i>
+    </p>
     {(allowInputCoordinates || allowInputHouseholdIncome || allowInputHouseholdSize || allowInputTargetHomePrice) && <form
       onSubmit={(submitEvent) => {
         submitEvent.preventDefault()
@@ -216,98 +220,115 @@ export const DPATool: Component<DPAToolProps> = ({
         }
       }}
     >
-      {allowInputTargetDownPaymentPercent && <div class="mb-3">
-        <label for="down-payment-percentage-target" class="form-label">Target Down Payment Percent</label>
-        <input type="range" class="form-range" min="3.5" max="20" step="0.5"
-          name="down-payment-percentage-target"
-          id="down-payment-percentage-target"
-          title="Down Payment Percentage Target"
-          onChange={(changeEvent) => {setDownPaymentPercentUpper(changeEvent.target.value * .01)}}
-          defaultValue={downPaymentPercentUpper() * 100}
-          required
-        />
-      </div>}
-      <div class="row mb-3">
-        {allowInputHouseholdSize && <div class="xs:col xl:col-6 2xl:col-4">
-          <label for="household-size" class="form-label">How many people are part of your household?</label>
+      <fieldset class="bg-subtle-primary p-6 rounded-6">
+        <legend>Down Payment Assistance Screener Tool</legend>
+
+        {allowInputTargetDownPaymentPercent && <div class="mb-3">
+          <label for="down-payment-percentage-target" class="form-label">Target Down Payment Percent</label>
+          <input type="range" class="form-range" min="3.5" max="20" step="0.5"
+            name="down-payment-percentage-target"
+            id="down-payment-percentage-target"
+            title="Down Payment Percentage Target"
+            onChange={(changeEvent) => {setDownPaymentPercentUpper(changeEvent.target.value * .01)}}
+            defaultValue={downPaymentPercentUpper() * 100}
+            required
+          />
+        </div>}
+        <div class="row mb-3">
+          {allowInputHouseholdSize && <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+            <label for="household-size" class="form-label">How many people are part of your household?</label>
+            <input
+              type="number" class="form-control" step="1"
+              min="1" max="15"
+              name="household-size"
+              id="household-size"
+              title="Household Size"
+              aria-describedby="householdSizeHelp"
+              onChange={(changeEvent) => {setHouseholdSize(changeEvent.target.value * 1)}}
+              defaultValue={householdSize()}
+              required
+            />
+            <div id="householdSizeHelp" class="form-text">
+              <i>
+                Your household includes all people that live together who buy and prepare meals together for home consumption.
+              </i>
+            </div>
+          </div>}
+          {allowInputHouseholdIncome && <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+            <label for="annual-income" class="form-label">What is your approximate annual household income?</label>
+            <MoneyInput
+              class="form-control"
+              name="annual-income"
+              id="annual-income"
+              aria-describedby="annual-income-help"
+              step="10000" min="10000"
+              onChange={(changeEvent) => {
+                setHouseholdIncome(changeEvent.target.dataset.value * 1)
+              }}
+              defaultValue={householdIncome()}
+              required
+            />
+            <div class="form-text" id="annual-income-help">
+              <i>
+                Household annual income is the total GROSS annual income for all working household members.
+              </i>
+              {/* Household annual income is the total income of all of the people who live together (and are older than 15), even if they are not related to each other. */}
+            </div>
+          </div>}
+          {allowInputTargetHomePrice && <div class="xs:col xl:col-6 mb-8 2xl:col-4 mb-3">
+            <label for="house-listing-price" class="form-label">
+              What is your estimated home purchase price?
+            </label>
+            <MoneyInput
+              class="form-control"
+              id="house-listing-price"
+              aria-describedby="house-listing-price-help"
+              name="house-listing-price"
+              step="10000" min="50000"
+              onChange={(changeEvent) => {setHouseListingPrice(changeEvent.target.dataset.value * 1)}}
+              defaultValue={houseListingPrice()}
+              required
+            />
+            <div class="form-text" id="house-listing-price-help">
+              <i>About how much do you expect to offer on a house?</i>
+            </div>
+          </div>}
+        </div>
+        {allowInputCoordinates && (<div class="row mb-3"><div class="xs:col xl:col-6 mb-8 2xl:col-4">
+          <label for="longitude" class="form-label">Longitude</label>
           <input
-            type="number" class="form-control" step="1"
-            min="1" max="15"
-            name="household-size"
-            id="household-size"
-            title="Household Size"
-            // aria-describedby="householdSizeHelp"
-            onChange={(changeEvent) => {setHouseholdSize(changeEvent.target.value * 1)}}
-            defaultValue={householdSize()}
-            required
+            type="number" class="form-control"
+            step="0.001"
+            name="longitude"
+            id="longitude"
+            onChange={(changeEvent) => {setLongitude(changeEvent.target.value * 1)}}
+            defaultValue={longitude()}
           />
-          {/* <div id="householdSizeHelp" class="form-text"></div> */}
-        </div>}
-        {allowInputHouseholdIncome && <div class="xs:col xl:col-6 2xl:col-4">
-          <label for="annual-income" class="form-label">What is your approximate annual household income?</label>
-          <MoneyInput
-            class="form-control"
-            name="annual-income"
-            id="annual-income"
-            aria-describedby="annual-income-help"
-            step="10000" min="10000"
-            onChange={(changeEvent) => {
-              setHouseholdIncome(changeEvent.target.dataset.value * 1)
-            }}
-            defaultValue={householdIncome()}
-            required
+        </div>
+        <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+          <label for="latitude" class="form-label">Latitude</label>
+          <input
+            type="number" class="form-control"
+            step="0.001"
+            name="latitude"
+            id="latitude"
+            onChange={(changeEvent) => {setLatitude(changeEvent.target.value * 1)}}
+            defaultValue={latitude()}
           />
-          <div class="form-text" id="annual-income-help">
-            Household annual income is the total income of all of the people who live together (and are older than 15), even if they are not related to each other.
-          </div>
-        </div>}
-        {allowInputTargetHomePrice && <div class="xs:col xl:col-6 2xl:col-4 mb-3">
-          <label for="house-listing-price" class="form-label">About how much do you expect to spend on your new home?</label>
-          <MoneyInput
-            class="form-control"
-            id="house-listing-price"
-            name="house-listing-price"
-            step="10000" min="50000"
-            onChange={(changeEvent) => {setHouseListingPrice(changeEvent.target.dataset.value * 1)}}
-            defaultValue={houseListingPrice()}
-            required
-          />
-        </div>}
-      </div>
-      {allowInputCoordinates && (<div class="row mb-3"><div class="xs:col xl:col-6 2xl:col-4">
-        <label for="longitude" class="form-label">Longitude</label>
-        <input
-          type="number" class="form-control"
-          step="0.001"
-          name="longitude"
-          id="longitude"
-          onChange={(changeEvent) => {setLongitude(changeEvent.target.value * 1)}}
-          defaultValue={longitude()}
-        />
-      </div>
-      <div class="xs:col xl:col-6 2xl:col-4">
-        <label for="latitude" class="form-label">Latitude</label>
-        <input
-          type="number" class="form-control"
-          step="0.001"
-          name="latitude"
-          id="latitude"
-          onChange={(changeEvent) => {setLatitude(changeEvent.target.value * 1)}}
-          defaultValue={latitude()}
-        />
-      </div>
-    </div>)}
-    <input type="submit" value={`${(showOptions() && isValid()) && 'Your options are below' || 'See my options'}`} class={`btn ${(showOptions() && isValid()) && 'btn-outline' || 'btn-solid'} theme-primary`} role="button"
-      disabled={showOptions() || !isValid()}
-    />
+        </div>
+      </div>)}
+      <input type="submit" value={`${(showOptions() && isValid()) && 'Calculate' || 'Calculate'}`} class={`btn ${(showOptions() && isValid()) && 'btn-outline' || 'btn-solid'} theme-primary`} role="button"
+        disabled={showOptions() || !isValid()}
+      />
+      </fieldset>
   </form>}
   <Show when={showOptions() && isValid()}>
     <div class="mt-8">
       <Show when={programs().length === 0}>
-        <p>Sorry, no programs match your conditions.</p>
+        <h3 class="text-center">Sorry, there are no active program that match your parameters.</h3>
       </Show>
       <Show when={programs().length > 0}>
-        <p>You may be eligible for the following programs!</p>
+        <h3 class="text-center">You may be eligible for the following programs!</h3>
         <For each={programs()}>{ (program) => (
           <Program
           program={program}
