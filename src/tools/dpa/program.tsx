@@ -43,7 +43,7 @@ export function Program({
 
   return (<section
       data-program-state={program.state}
-      class={`card card-translucent mb-4 border border-2
+      class={`card card-translucent mb-8 border border-2
           ${(program.state === 'eligible-full') && 'border-primary' || ''}
           ${(program.state === 'eligible-partial' || program.state === 'needs-information') && 'border-primary-subtle opacity-75' || ''}
           ${(program.state === 'inactive' || program.state === 'ineligible') && 'opacity-25' || ''}

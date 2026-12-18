@@ -235,7 +235,7 @@ export const DPATool: Component<DPAToolProps> = ({
           />
         </div>}
         <div class="row mb-3">
-          {allowInputHouseholdSize && <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+          {allowInputHouseholdSize && <div class="xs:col mb-8 xl:col-4">
             <label for="household-size" class="form-label">How many people are part of your household?</label>
             <input
               type="number" class="form-control" step="1"
@@ -254,7 +254,7 @@ export const DPATool: Component<DPAToolProps> = ({
               </i>
             </div>
           </div>}
-          {allowInputHouseholdIncome && <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+          {allowInputHouseholdIncome && <div class="xs:col mb-8 xl:col-4">
             <label for="annual-income" class="form-label">What is your approximate annual household income?</label>
             <MoneyInput
               class="form-control"
@@ -275,7 +275,7 @@ export const DPATool: Component<DPAToolProps> = ({
               {/* Household annual income is the total income of all of the people who live together (and are older than 15), even if they are not related to each other. */}
             </div>
           </div>}
-          {allowInputTargetHomePrice && <div class="xs:col xl:col-6 mb-8 2xl:col-4 mb-3">
+          {allowInputTargetHomePrice && <div class="xs:col mb-8 xl:col-4 mb-3">
             <label for="house-listing-price" class="form-label">
               What is your estimated home purchase price?
             </label>
@@ -294,7 +294,7 @@ export const DPATool: Component<DPAToolProps> = ({
             </div>
           </div>}
         </div>
-        {allowInputCoordinates && (<div class="row mb-3"><div class="xs:col xl:col-6 mb-8 2xl:col-4">
+        {allowInputCoordinates && (<div class="row mb-3"><div class="xs:col mb-8 xl:col-4">
           <label for="longitude" class="form-label">Longitude</label>
           <input
             type="number" class="form-control"
@@ -305,7 +305,7 @@ export const DPATool: Component<DPAToolProps> = ({
             defaultValue={longitude()}
           />
         </div>
-        <div class="xs:col xl:col-6 mb-8 2xl:col-4">
+        <div class="xs:col mb-8 xl:col-4">
           <label for="latitude" class="form-label">Latitude</label>
           <input
             type="number" class="form-control"
