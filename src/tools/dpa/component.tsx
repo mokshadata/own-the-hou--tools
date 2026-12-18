@@ -221,7 +221,7 @@ export const DPATool: Component<DPAToolProps> = ({
       }}
     >
       <fieldset class="bg-subtle-primary p-6 rounded-6">
-        <legend>Down Payment Assistance Screener Tool</legend>
+        <legend class="fw-bold">Down Payment Assistance Screener Tool</legend>
 
         {allowInputTargetDownPaymentPercent && <div class="mb-3">
           <label for="down-payment-percentage-target" class="form-label">Target Down Payment Percent</label>
